@@ -57,28 +57,6 @@ function Image({ src, fallback, alt, className = '', loading = 'lazy' }) {
 function OutLink({ href, children, className = '' }) {
   return <a className={className} href={href} target="_blank" rel="noopener noreferrer">{children}</a>;
 }
-// A short, skippable opening sequence; no assets or network requests are needed.
-function OpeningSequence({ phase, skip }) {
-  return <div className={`opening opening--${phase}`} aria-label="Feranoz opening sequence">
-    <div className="opening__panel opening__panel--left" aria-hidden="true"/>
-    <div className="opening__panel opening__panel--right" aria-hidden="true"/>
-    <div className="opening__content">
-      <div className="opening__top"><span>FERANOZ / THE ATELIER EDITION</span><span>HYDERABAD · INDIA</span></div>
-      <div className="opening__centre">
-        <div className="opening__ornament"><Star size={46}/></div>
-        <span className="opening__kicker">AN INVITATION TO INDULGE</span>
-        <div className="opening__mask"><span className="opening__wordmark">Feranoz<span>.</span></span></div>
-        <span className="opening__fine-line" aria-hidden="true"/>
-        <p className="opening__tagline">Some moments are worth staying for.</p>
-      </div>
-      <div className="opening__bottom">
-        <span>MADE FOR THE MOMENT</span>
-        <span className="opening__loading" aria-hidden="true"><span/></span>
-        <button type="button" className="opening__skip" onClick={skip}>SKIP INTRO <Arrow diagonal size={15}/></button>
-      </div>
-    </div>
-  </div>;
-}
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [filter, setFilter] = useState('all');
@@ -86,34 +64,12 @@ export default function App() {
   const [galleryModal, setGalleryModal] = useState(false);
   const [selectedTreat, setSelectedTreat] = useState(null);
   const [scrollProgress, setScrollProgress] = useState(0);
-  const [introPhase, setIntroPhase] = useState(() =>
-    typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'done' : 'playing'
-  );
   const heroVisualRef = useRef(null);
   const modalCloseRef = useRef(null);
   const galleryTriggerRef = useRef(null);
   const filteredMenu = filter === 'all' ? MENU : MENU.filter((item) => item.category === filter);
   const currentGallery = GALLERY[gallery];
 
-  // The sequence advances automatically and can always be skipped.
-  useEffect(() => {
-    if (introPhase === 'done') return;
-    const timer = window.setTimeout(() => setIntroPhase(phase => phase === 'playing' ? 'leaving' : 'done'), introPhase === 'playing' ? 1900 : 850);
-    return () => window.clearTimeout(timer);
-  }, [introPhase]);
-  useEffect(() => {
-    if (introPhase === 'done') return;
-    const oldOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    const onKey = event => {
-      if (event.key === 'Escape') setIntroPhase('done');
-    };
-    window.addEventListener('keydown', onKey);
-    return () => {
-      document.body.style.overflow = oldOverflow;
-      window.removeEventListener('keydown', onKey);
-    };
-  }, [introPhase]);
   const onHeroPointerMove = event => {
     if (window.matchMedia('(pointer: coarse), (prefers-reduced-motion: reduce)').matches) return;
     const frame = event.currentTarget;
@@ -170,9 +126,7 @@ export default function App() {
   }, [galleryModal, selectedTreat]);
   const changeGallery = offset => setGallery(index => (index + offset + GALLERY.length) % GALLERY.length);
   const closeMenu = () => setMenuOpen(false);
-  return <div className={`site ${introPhase === 'playing' ? 'site--waiting' : 'site--revealed'}`} id="top">
-    {introPhase !== 'done' && <OpeningSequence phase={introPhase} skip={() => setIntroPhase('done')}/>}
-
+  return <div className="site" id="top">
     <a href="#main" className="skip-link">Skip to content</a>
     <div className="reading-progress" style={{ transform: `scaleX(${scrollProgress / 100})` }} aria-hidden="true"/>
     <div className="concept-banner"><span className="concept-banner__dot"/> An independent Avenor Studio design concept — not an official Feranoz website or commissioned project <span className="concept-banner__dot"/></div>
