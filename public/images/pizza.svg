@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1060" preserveAspectRatio="xMidYMid slice">
+    <defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d8c4ac"/><stop offset="1" stop-color="#987665"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#fff4d5" stop-opacity=".75"/><stop offset="1" stop-color="#fff4d5" stop-opacity="0"/></radialGradient>
+<linearGradient id="choc" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6b362d"/><stop offset="1" stop-color="#331b19"/></linearGradient>
+<linearGradient id="pastry" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#efc783"/><stop offset="1" stop-color="#a5663a"/></linearGradient>
+<linearGradient id="vanilla" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#fff2d1"/><stop offset="1" stop-color="#e2c59b"/></linearGradient>
+<filter id="shadow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="20"/></filter>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.45" numOctaves="2" seed="4" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".07"/></feComponentTransfer></filter>
+</defs>
+    <rect width="1000" height="1060" fill="#bfa693"/>
+    <circle cx="790" cy="180" r="540" fill="url(#glow)"/>
+    <path d="M0 820C200 760 500 850 1000 780V1060H0Z" fill="#7d6254" opacity=".24"/>
+    
+<ellipse cx="507" cy="820" rx="340" ry="77" fill="#362921" opacity=".18" filter="url(#shadow)"/>
+<circle cx="502" cy="588" r="310" fill="#e6d6c0"/>
+<circle cx="502" cy="574" r="288" fill="url(#pastry)" stroke="#a86839" stroke-width="25"/>
+<circle cx="502" cy="574" r="257" fill="#b9573c"/>
+<circle cx="502" cy="574" r="242" fill="#f1c987"/>
+<g fill="#f8ebbb"><ellipse cx="395" cy="460" rx="66" ry="30" transform="rotate(-26 395 460)"/><ellipse cx="640" cy="507" rx="63" ry="28" transform="rotate(35 640 507)"/><ellipse cx="426" cy="684" rx="80" ry="36" transform="rotate(16 426 684)"/><ellipse cx="593" cy="680" rx="62" ry="30" transform="rotate(-36 593 680)"/><ellipse cx="504" cy="573" rx="65" ry="26" transform="rotate(-13 504 573)"/></g>
+<g fill="#44714b"><ellipse cx="410" cy="555" rx="15" ry="47" transform="rotate(37 410 555)"/><ellipse cx="605" cy="410" rx="16" ry="41" transform="rotate(-38 605 410)"/><ellipse cx="567" cy="719" rx="17" ry="48" transform="rotate(28 567 719)"/><ellipse cx="327" cy="607" rx="15" ry="42" transform="rotate(-49 327 607)"/><ellipse cx="561" cy="537" rx="17" ry="53" transform="rotate(-18 561 537)"/></g>
+<g fill="#a7423c"><circle cx="358" cy="446" r="24"/><circle cx="537" cy="419" r="29"/><circle cx="680" cy="604" r="29"/><circle cx="435" cy="755" r="24"/><circle cx="510" cy="633" r="20"/></g>
+
+    <rect width="1000" height="1060" filter="url(#grain)" opacity=".62"/>
+    </svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1060" preserveAspectRatio="xMidYMid slice">
+    <defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d8c4ac"/><stop offset="1" stop-color="#987665"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#fff4d5" stop-opacity=".75"/><stop offset="1" stop-color="#fff4d5" stop-opacity="0"/></radialGradient>
+<linearGradient id="choc" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6b362d"/><stop offset="1" stop-color="#331b19"/></linearGradient>
+<linearGradient id="pastry" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#efc783"/><stop offset="1" stop-color="#a5663a"/></linearGradient>
+<linearGradient id="vanilla" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#fff2d1"/><stop offset="1" stop-color="#e2c59b"/></linearGradient>
+<filter id="shadow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="20"/></filter>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.45" numOctaves="2" seed="4" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".07"/></feComponentTransfer></filter>
+</defs>
+    <rect width="1000" height="1060" fill="#c7af92"/>
+    <circle cx="790" cy="180" r="540" fill="url(#glow)"/>
+    <path d="M0 820C200 760 500 850 1000 780V1060H0Z" fill="#7d6254" opacity=".24"/>
+    <ellipse cx="510" cy="825" rx="330" ry="100" fill="#38291e" opacity=".18" filter="url(#shadow)"/><ellipse cx="500" cy="795" rx="344" ry="108" fill="#fdf4e8"/><ellipse cx="500" cy="795" rx="305" ry="83" fill="none" stroke="#c5a789" stroke-width="4"/>
+<g transform="translate(115 180)"><path d="M113 505C77 449 86 376 127 328C190 248 307 223 393 242C470 217 573 246 637 324C677 368 691 439 655 500C618 531 572 532 548 501C504 536 445 553 391 542C318 546 267 531 231 502C207 541 144 544 113 505Z" fill="url(#pastry)" stroke="#995b38" stroke-width="7"/>
+<path d="M154 466C157 399 209 325 266 315C232 383 239 454 274 501" fill="none" stroke="#f7d99e" stroke-width="55" stroke-linecap="round"/>
+<path d="M305 290C299 359 314 431 350 506" fill="none" stroke="#d49552" stroke-width="72" stroke-linecap="round"/>
+<path d="M404 285C425 355 427 439 415 524" fill="none" stroke="#f3c27f" stroke-width="77" stroke-linecap="round"/>
+<path d="M507 307C518 367 510 432 494 500" fill="none" stroke="#b7793c" stroke-width="65" stroke-linecap="round"/>
+<path d="M588 340C583 402 563 445 550 477" fill="none" stroke="#f0bb73" stroke-width="52" stroke-linecap="round"/>
+<path d="M118 490C180 527 213 489 242 488M535 495c36 37 86 35 117-1" fill="none" stroke="#96522d" stroke-width="14" stroke-linecap="round"/>
+</g>
+
+    <rect width="1000" height="1060" filter="url(#grain)" opacity=".62"/>
+    </svg>
